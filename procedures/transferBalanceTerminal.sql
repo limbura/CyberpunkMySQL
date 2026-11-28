@@ -1,6 +1,6 @@
 DROP PROCEDURE IF EXISTS transferBalanceTerminal;
 -- CREATE DEFINER=`testuser`@`%` PROCEDURE `transferBalanceTerminal`(
-CREATE PROCEDURE `transferBalanceTerminal`(
+CREATE DEFINER = 'superuser'@'%' PROCEDURE `transferBalanceTerminal`(
     IN 	senderCardId 	bigint unsigned,		-- cardId отправителя
     IN 	receiverCardId 	bigint unsigned,		-- cardId получателя
     IN 	amount 			int unsigned,			-- Количество (положительное!)
@@ -82,3 +82,7 @@ begin
 	select _errCode as code;
 
 end
+
+-- Восстановить права пользователей вызывать процедуру так как после DROP PROCEDURE права сбрасываются
+GRANT EXECUTE ON PROCEDURE cyberwall.transferBalanceTerminal
+TO 'master'@'%', 'terminal'@'%';

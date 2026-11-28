@@ -1,5 +1,5 @@
 DROP TRIGGER IF EXISTS mainBeforeInsert;
-CREATE TRIGGER mainBeforeInsert
+CREATE DEFINER = 'superuser'@'%' TRIGGER mainBeforeInsert
 BEFORE INSERT ON main						-- Код выполняется перед INSERT в main
 FOR EACH ROW								-- Для каждой добавляемой INSERT строки
 BEGIN

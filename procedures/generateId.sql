@@ -1,5 +1,5 @@
 DROP PROCEDURE IF EXISTS generateId;
-CREATE PROCEDURE `generateId` (
+CREATE DEFINER = 'superuser'@'%' PROCEDURE `generateId` (
     IN cardId BIGINT UNSIGNED,  -- card_id для указания в реестре использованных id
     OUT newId INT UNSIGNED      -- Уникальный id который не использовался раньше, для назначения пользователю
 )

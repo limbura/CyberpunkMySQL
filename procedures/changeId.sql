@@ -1,5 +1,5 @@
 DROP PROCEDURE IF EXISTS changeId;
-CREATE PROCEDURE `changeId` (
+CREATE DEFINER = 'superuser'@'%' PROCEDURE `changeId` (
     IN cardId   BIGINT UNSIGNED,            -- card_id пользователя, которому необходимо сменить id
     OUT newId   INT UNSIGNED,				-- Новый назначенный ему id
     OUT errCode	INT                         -- Код ошибки, 0 успешно, таблица ниже
@@ -73,3 +73,7 @@ BEGIN
     END IF;
 
 END;
+
+-- Восстановить права пользователей вызывать процедуру так как после DROP PROCEDURE права сбрасываются
+GRANT EXECUTE ON PROCEDURE cyberwall.changeId
+TO 'master'@'%';

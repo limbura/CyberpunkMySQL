@@ -1,6 +1,6 @@
 DROP PROCEDURE IF EXISTS transferBalanceCommon;
 -- CREATE DEFINER=`testuser`@`%` PROCEDURE `transferBalanceCommon`(
-CREATE PROCEDURE `transferBalanceCommon`(
+CREATE DEFINER = 'superuser'@'%' PROCEDURE `transferBalanceCommon`(
     in  senderId		int unsigned,			-- id отправителя
     in  receiverId		int unsigned,			-- id получателя
     in  amount			int unsigned,			-- Количество (положительное!)
@@ -201,3 +201,7 @@ begin
 	end if;
 
 end
+
+-- Восстановить права пользователей вызывать процедуру так как после DROP PROCEDURE права сбрасываются
+GRANT EXECUTE ON PROCEDURE cyberwall.transferBalanceCommon
+TO 'master'@'%';

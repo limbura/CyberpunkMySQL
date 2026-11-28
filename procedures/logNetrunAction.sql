@@ -1,6 +1,6 @@
 DROP PROCEDURE IF EXISTS logNetrunAction;
 -- CREATE DEFINER=`testuser`@`%` PROCEDURE `logNetrunAction`(
-CREATE PROCEDURE `logNetrunAction`(
+CREATE DEFINER = 'superuser'@'%' PROCEDURE `logNetrunAction`(
     IN 	action 			VARCHAR(50),			-- Логгируемое действие нетраннера, до 50 символов
 	IN 	objectId		INT UNSIGNED,			-- id объекта подвергшегося взлому (id персонажа, замка, камеры и т.д.)
     IN 	netrunnerId 	INT UNSIGNED,			-- id нетраннера (не card_id!)
@@ -94,3 +94,7 @@ BEGIN
 	END if;
 
 END
+
+-- Восстановить права пользователей вызывать процедуру так как после DROP PROCEDURE права сбрасываются
+GRANT EXECUTE ON PROCEDURE cyberwall.logNetrunAction
+TO 'master'@'%';

@@ -1,6 +1,6 @@
 DROP PROCEDURE IF EXISTS setLockAccess;
 -- CREATE DEFINER=`testuser`@`%` PROCEDURE `setLockAccess`(
-CREATE PROCEDURE `setLockAccess`(
+CREATE DEFINER = 'superuser'@'%' PROCEDURE `setLockAccess`(
     IN 	lock_id 		INT UNSIGNED,			-- id замка
 	IN 	card_id			BIGINT UNSIGNED,		-- id карты пользователя
 	IN	grantAccess		BOOL,					-- TRUE: назначить, FALSE: отозвать
@@ -75,3 +75,7 @@ BEGIN
 	END IF;
 
 END;
+
+-- Восстановить права пользователей вызывать процедуру так как после DROP PROCEDURE права сбрасываются
+GRANT EXECUTE ON PROCEDURE cyberwall.setLockAccess
+TO 'master'@'%';

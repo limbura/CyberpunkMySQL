@@ -1,6 +1,5 @@
 DROP PROCEDURE IF EXISTS checkLockAccess;
--- CREATE DEFINER=`testuser`@`%` PROCEDURE `checkLockAccess`(
-CREATE PROCEDURE `checkLockAccess`(
+CREATE DEFINER = 'superuser'@'%' PROCEDURE `checkLockAccess`(
     IN 	lock_id 		INT UNSIGNED,			-- id замка
 	IN 	card_id			BIGINT UNSIGNED			-- id карты пользователя
 )
@@ -58,3 +57,7 @@ BEGIN
 	SELECT _accessGranted AS accessGranted, _errCode AS code;
 
 END;
+
+-- Восстановить права пользователей вызывать процедуру так как после DROP PROCEDURE права сбрасываются
+GRANT EXECUTE ON PROCEDURE cyberwall.checkLockAccess
+TO 'master'@'%', 'lock'@'%';
